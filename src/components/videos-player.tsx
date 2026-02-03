@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useTime } from "../context/time-context";
 import { FaExpand, FaCompress, FaTimes, FaEye } from "react-icons/fa";
+import { toHfProxyUrl } from "@/utils/videoProxy";
 
 type VideoInfo = {
   filename: string;
@@ -402,7 +403,7 @@ export const VideosPlayer = ({
                 }
                 style={isEnlarged ? { zIndex: 41 } : {}}
               >
-                <source src={video.url} type="video/mp4" />
+                <source src={toHfProxyUrl(video.url)} type="video/mp4" />
                 Your browser does not support the video tag.
               </video>
             </div>

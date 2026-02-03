@@ -5,6 +5,7 @@ import Link from "next/link";
 
 import { useRouter, useSearchParams } from "next/navigation";
 import { postParentMessageWithParams } from "@/utils/postParentMessage";
+import { toHfProxyUrl } from "@/utils/videoProxy";
 
 type ExploreGridProps = {
   datasets: Array<{ id: string; videoUrl: string | null }>;
@@ -52,7 +53,7 @@ export default function ExploreGrid({
               ref={(el) => {
                 videoRefs.current[idx] = el;
               }}
-              src={ds.videoUrl || undefined}
+              src={ds.videoUrl ? toHfProxyUrl(ds.videoUrl) : undefined}
               className="absolute top-0 left-0 w-full h-full object-cover object-center z-0"
               loop
               muted
