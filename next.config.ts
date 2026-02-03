@@ -1,8 +1,7 @@
 import type { NextConfig } from "next";
-import packageJson from './package.json';
+import packageJson from "./package.json";
 
 const nextConfig: NextConfig = {
-
   typescript: {
     ignoreBuildErrors: true,
   },
@@ -13,3 +12,6 @@ const nextConfig: NextConfig = {
 };
 
 export default nextConfig;
+
+import { initOpenNextCloudflareForDev } from "@opennextjs/cloudflare";
+initOpenNextCloudflareForDev();
